@@ -7,6 +7,20 @@ const shareDialog = document.querySelector("#share-dialog");
 const shareUrl = document.querySelector("#share-url");
 const statusMessage = document.querySelector("#status");
 const pageUrl = document.querySelector('link[rel="canonical"]').href;
+const works = document.querySelector("#oeuvres").track;
+const activePiece = document.querySelector("#active-piece");
+const fullPiece = document.querySelector("#full-piece");
+works.mode = "hidden";
+function displayPiece() {
+  const cue = works.activeCues?.[0];
+  if (!cue) return;
+  const piece = JSON.parse(cue.text);
+  activePiece.textContent = piece.title + " · " + piece.composer;
+  fullPiece.href = "https://www.youtube.com/watch?v=" + encodeURIComponent(piece.video);
+}
+works.addEventListener("cuechange", displayPiece);
+video.addEventListener("seeked", displayPiece);
+document.querySelector("#oeuvres").addEventListener("load", displayPiece);
 
 if (typeof film.showModal === "function") {
   openFilm.addEventListener("click", (event) => {
@@ -34,7 +48,7 @@ let messageTimer;
 share.addEventListener("click", async () => {
   if (typeof navigator.share === "function") {
     try {
-      await navigator.share({ title: "Les vœux de Michèle Ohana", url: pageUrl });
+      await navigator.share({ title: "Bonne année 2027 · Michèle Ohana", url: pageUrl });
       return;
     } catch (error) {
       if (error.name === "AbortError") return;

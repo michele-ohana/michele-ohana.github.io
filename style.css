@@ -66,6 +66,11 @@ body:has(dialog[open]) { overflow: hidden }
 .close { font-size: .95rem; min-height: 2.62rem; flex-shrink: 0 }
 .close span { font-size: 1.45rem; line-height: .8 }
 video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #080f1c }
+.music-credit { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .65rem 1rem .85rem; background: #0c1928 }
+.music-credit small { display: block; color: var(--gold); font-size: .79rem; letter-spacing: .06em; margin-bottom: .15rem }
+#active-piece { font: 1.18rem/1.2 var(--serif) }
+.music-credit a { flex-shrink: 0; font-size: .9rem; color: var(--paper); text-underline-offset: .23em }
+#film { width: min(74rem, calc(100vw - 1rem), calc((100svh - 9.8rem) * 1.7778)) }
 #share-dialog { width: min(28rem, calc(100vw - 2rem)); padding: 1.6rem }
 #share-dialog h2 { font: 2rem/1.1 var(--serif); margin: 0 0 1.2rem }
 #share-dialog label { display: block }
@@ -81,9 +86,10 @@ video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #080f1c }
   h1 { font-size: clamp(3.55rem, 13.8vw, 5rem) }
   .wish { max-width: 22ch; font-size: 1.38rem; margin: 1.6rem 0 }
   .wide-break { display: none }
-  #film { width: calc(100vw - .8rem) }
+  #film { width: min(calc(100vw - .8rem), calc((100svh - 9.8rem) * 1.7778)) }
   .player-top { padding: .5rem .65rem }
   #film-title { font-size: 1.1rem }
+  #active-piece { font-size: 1.04rem }
 }
 @media (max-height: 520px) and (min-width: 641px) {
   .page { padding-block: .8rem }

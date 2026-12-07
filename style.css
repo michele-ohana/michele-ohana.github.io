@@ -42,7 +42,8 @@ a { color: inherit }
 main { align-self: center; padding: clamp(3rem, 8vh, 6.5rem) 0; width: min(45rem, 100%) }
 h1 { margin: 0; font: 400 clamp(4.3rem, 8.3vw, 8.4rem)/.97 var(--serif); letter-spacing: -.05em }
 h1 em { display: block; font-size: 1.38em; line-height: .96; color: var(--gold); font-weight: 400; letter-spacing: -.062em }
-.wish { font: 400 clamp(1.3rem, 1.9vw, 1.9rem)/1.32 var(--serif); max-width: 27em; margin: clamp(1.4rem, 3vh, 2.3rem) 0 }
+.wish { font: 400 clamp(1.3rem, 1.9vw, 1.9rem)/1.32 var(--serif); max-width: 27em; margin: clamp(1.4rem, 3vh, 2.3rem) 0 .65rem }
+.album { font-size: clamp(1rem, 1.25vw, 1.12rem); line-height: 1.5; max-width: 43ch; margin: 0 0 clamp(1.3rem, 2.7vh, 2rem) }
 .actions { display: flex; align-items: center; gap: 1.05rem; flex-wrap: wrap }
 .play {
   display: inline-flex; align-items: center; justify-content: center; gap: .8rem; min-height: 3.25rem;
@@ -84,7 +85,7 @@ video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #080f1c }
   .share { padding: .54rem .8rem }
   main { padding: 3.1rem 0 }
   h1 { font-size: clamp(3.55rem, 13.8vw, 5rem) }
-  .wish { max-width: 22ch; font-size: 1.38rem; margin: 1.6rem 0 }
+  .wish { max-width: 22ch; font-size: 1.38rem; margin-top: 1.6rem }
   .wide-break { display: none }
   #film { width: min(calc(100vw - .8rem), calc((100svh - 9.8rem) * 1.7778)) }
   .player-top { padding: .5rem .65rem }
@@ -95,5 +96,5 @@ video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #080f1c }
   .page { padding-block: .8rem }
   main { padding-block: 1.1rem }
   h1 { font-size: 3.45rem } h1 em { display: inline; margin-left: .15em; font-size: 1.1em }
-  .wish { margin: .9rem 0 }
+  .wish { margin-top: .9rem }
 }

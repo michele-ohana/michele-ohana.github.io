@@ -54,6 +54,12 @@ h1 em { display: block; font-size: 1.38em; line-height: .96; color: var(--gold);
 .play:hover { background: #ffedc8 }
 .triangle { width: 0; height: 0; border-top: .36rem solid transparent; border-bottom: .36rem solid transparent; border-left: .55rem solid currentColor }
 .duration { color: #f9e9cd; font-size: .94rem }
+.download {
+  display: inline-flex; align-items: center; min-height: 2.75rem;
+  padding: .6rem 1rem; border: 1px solid var(--line); border-radius: 2rem;
+  background: rgb(8 20 43 / .78); text-decoration: none; font-size: .98rem;
+}
+.download:hover { background: #1c2d44; border-color: var(--paper) }
 footer { min-height: 3rem }
 footer a { display: inline-flex; gap: .65rem; min-height: 2.75rem; align-items: center; font-size: .98rem; text-decoration: none }
 footer a:hover { text-decoration: underline; text-underline-offset: .3rem }

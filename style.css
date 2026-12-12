@@ -23,12 +23,23 @@ a { color: inherit }
   grid-template-rows: auto 1fr auto;
   isolation: isolate;
   position: relative;
-  background: #0c1937 url("media/ciel-etoile.webp") 58% center / cover no-repeat;
+  overflow: hidden;
+  background: #0c1937;
+  text-shadow: 0 2px 12px rgb(1 8 25 / .55);
+}
+.page::after {
+  content: ""; z-index: -2; position: absolute; inset: -4%;
+  /* Vincent van Gogh, 1889. https://commons.wikimedia.org/wiki/File:VanGogh-starry_night_ballance1.jpg */
+  background: url("media/nuit-etoilee-1889.webp") center 12% / cover no-repeat;
 }
 .page::before {
   content: ""; z-index: -1; position: absolute; inset: 0;
-  background: linear-gradient(90deg, rgb(5 15 37 / .57), rgb(5 15 37 / .14) 53%, transparent 76%);
+  background: linear-gradient(90deg, rgb(2 10 29 / .81), rgb(3 14 35 / .63) 30%, rgb(3 13 36 / .1) 62%, transparent 82%),
+              linear-gradient(0deg, rgb(1 9 25 / .8), transparent 19%);
 }
+.play { text-shadow: none }
+.painting-credit { margin-left: auto; font-size: .94rem; text-align: right }
+.painting-credit cite { font: italic 1.16em var(--serif) }
 .masthead, footer { display: flex; align-items: center }
 .masthead { justify-content: space-between; gap: 1.25rem }
 .signature { font: italic clamp(1.65rem, 2.45vw, 2.35rem)/1.15 var(--serif); letter-spacing: -.025em }
@@ -79,8 +90,12 @@ video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #080f1c }
 .feedback { position: fixed; bottom: 1.5rem; right: 1.5rem; background: #fff0cf; color: #142238; border-radius: .4rem; padding: .75rem 1rem; margin: 0; font-size: .95rem }
 .feedback:empty { display: none }
 @media (max-width: 640px) {
-  .page { padding: 1.3rem 1.45rem; background-position: 64% center }
-  .page::before { background: linear-gradient(90deg, rgb(5 14 35 / .71), rgb(5 14 35 / .31) 72%, rgb(5 14 35 / .07)) }
+  .page { padding: 1.3rem 1.45rem }
+  .page::after { background-position: 97% center }
+  .page::before { background: linear-gradient(90deg, rgb(3 12 33 / .69), rgb(5 14 35 / .29) 72%, transparent),
+                 linear-gradient(0deg, rgb(1 8 21 / .92), rgb(2 10 31 / .38) 46%, transparent 84%) }
+  footer { flex-direction: column; align-items: flex-start; gap: .5rem }
+  .painting-credit { margin-left: 0; font-size: .84rem }
   .signature { font-size: 1.72rem }
   .share { padding: .54rem .8rem }
   main { padding: 3.1rem 0 }

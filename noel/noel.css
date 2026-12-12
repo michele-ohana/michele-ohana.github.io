@@ -1,0 +1,146 @@
+:root {
+  color-scheme: dark;
+  --sky: #070d1d;
+  --ivory: #fff5e3;
+  --honey: #ffe4a8;
+  --line: rgb(255 227 169 / 38%);
+  --serif: Baskerville, Garamond, "Palatino Linotype", Georgia, serif;
+  --sans: "Gill Sans", "Gill Sans MT", "Segoe UI", Arial, sans-serif;
+}
+* { box-sizing: border-box }
+body, h1, h2, p { margin: 0 }
+body { color: var(--ivory); background: var(--sky); font: 1.05rem/1.35 var(--sans) }
+button, input { color: inherit; font: inherit }
+button, a { cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation }
+a { color: inherit; text-decoration: none }
+button { border: 0; background: none; padding: 0; min-height: 44px }
+button, .actions, .extras, header, footer, .bar, #open-film, .credits { display: flex; align-items: center }
+button, #open-film { justify-content: center; gap: .55rem }
+header, footer, .bar, .credits { justify-content: space-between }
+[hidden] { display: none !important }
+:focus-visible { outline: 3px solid var(--honey); outline-offset: 4px }
+svg { width: 1.3rem; height: 1.3rem; flex-shrink: 0; stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round }
+.page {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: 100vh; min-height: 100svh;
+  padding: clamp(1.25rem, 4vh, 3rem) max(5.5vw, env(safe-area-inset-right)) max(2.9vh, env(safe-area-inset-bottom)) max(5.5vw, env(safe-area-inset-left));
+  display: grid; grid-template-rows: auto 1fr auto;
+  background: radial-gradient(ellipse at 68% 50%, #112138, transparent 70%);
+  text-shadow: 0 2px 14px #02061c;
+}
+.night {
+  z-index: -2; position: absolute; pointer-events: none;
+  width: min(187vh, 118vw); width: min(187svh, 118vw); aspect-ratio: 16/9;
+  top: 50%; left: 74%; transform: translate(-73.4%, -50%);
+  mask-image: linear-gradient(transparent, black 10%, black 90%, transparent);
+}
+#stars { width: 100%; height: 100%; display: block; mask-image: linear-gradient(90deg, transparent, black 16%, black 92%, transparent) }
+.page::before {
+  content: ""; z-index: -1; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgb(5 11 27 / 48%), rgb(5 11 27 / 34%) 40%, transparent 62%);
+}
+.signature { font: italic clamp(1.7rem, 2.5vw, 2.35rem)/1.1 var(--serif); letter-spacing: -.025em }
+.outline { border: 1px solid var(--line); padding: .6rem 1.13rem; border-radius: 2rem; background: #070d1d66 }
+.outline:hover { border-color: var(--honey); background: #19263a }
+main { width: 45vw; justify-self: start; align-self: center; text-align: center; padding: 2.5rem 0 }
+h1 { margin: 0 auto clamp(1.4rem, 3.7vh, 2.8rem); max-width: min(45vw, 82svh, 54rem) }
+h1 img { display: block; width: 100%; height: auto; filter: drop-shadow(0 3px 15px #532b0f40) }
+main p { margin: 0 auto; font: clamp(1.32rem, 2vw, 2.28rem)/1.32 var(--serif); text-wrap: balance }
+main p + p { color: #ffe4af; margin-top: .53em }
+.actions { margin: clamp(1.7rem, 4.7vh, 3rem) 0 0; justify-content: center; gap: 1.25rem }
+.actions span { font-size: 1rem; color: #f2e7d0; font-variant-numeric: tabular-nums }
+#open-film {
+  padding: .92rem 1.77rem; gap: .84rem; min-height: 3.5rem;
+  background: linear-gradient(110deg, #ffedc5, #ffdb98); color: #101b32;
+  font-weight: 600; font-size: 1.1rem; border-radius: 5rem;
+  box-shadow: 0 4px 36px #f6c2751c; text-shadow: none;
+}
+#open-film svg { width: .85rem; height: 1rem; fill: currentColor; stroke: none }
+#open-film:hover { background: #fff0d6; box-shadow: 0 6px 40px #ffc14a36 }
+footer { gap: .75rem; color: #f5e8d1 }
+.music { font: 1.18rem/1.35 var(--serif) }
+.music span { margin: 0 .4rem; color: var(--honey) }
+.extras { gap: 1rem }
+#motion { min-width: 44px; margin-right: -.55rem }
+#motion svg { width: 2rem; height: 2rem; border-radius: 50%; border: 1px solid var(--line); padding: .36rem; stroke-width: 2.3 }
+#motion:hover svg { border-color: var(--honey) }
+#open-gallery:hover { text-decoration: underline; text-underline-offset: .32rem }
+body:has(dialog[open]) { overflow: hidden }
+dialog {
+  --pad: clamp(.95rem, 2vw, 1.9rem);
+  margin: auto; padding: 0; color: var(--ivory);
+  width: min(63rem, calc(100vw - 2rem)); max-width: 100%;
+  max-height: 94vh; max-height: 94dvh;
+  background: #0c1628; border: 1px solid var(--line); border-radius: .8rem;
+  box-shadow: 0 1rem 5rem #0009; overscroll-behavior: contain;
+}
+dialog::backdrop { background: rgb(2 5 13 / 94%) }
+.bar { gap: .75rem; padding: .32rem .42rem .32rem 1.15rem }
+.close { min-width: 44px; color: #ffecc8; font: 1.75rem/1 var(--sans); border-radius: 50% }
+.close:hover { background: #ffffff19 }
+#film { width: min(90rem, calc(100vw - 1rem), calc((100svh - 8.5rem) * 1.7778)); background: #080f1c; border-color: #ffe2a441 }
+#film-title { font: 1.32rem/1.16 var(--serif) }
+#video { width: 100%; display: block; aspect-ratio: 16/9; object-fit: contain; background: black }
+.credits { gap: .6rem; padding: .8rem 1.15rem; font-size: .99rem }
+.credits cite { color: var(--honey); font: italic 1.21rem var(--serif) }
+h2 { font: normal clamp(1.45rem, 3vw, 2.25rem)/1.1 var(--serif) }
+:is(#link, #gallery) .bar { position: sticky; top: 0; padding: 1rem .7rem .45rem var(--pad); background: #0c1628 }
+#gallery p { padding: 0 var(--pad) 1.2rem; color: #e6dece }
+.works { margin: 0 var(--pad) var(--pad); display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem 1.15rem }
+.works a { align-self: start }
+.works img { width: 100%; height: auto; display: block; border-radius: .25rem; margin-bottom: .65rem }
+.works span { color: var(--honey); display: block; font-size: .95rem }
+.works cite { font: italic 1.25rem/1.16 var(--serif); display: block; margin-top: .2rem }
+.works a:hover img { outline: 2px solid var(--honey); outline-offset: 2px }
+#link { width: min(28rem, calc(100vw - 2rem)) }
+#link label { display: block; margin-inline: var(--pad) }
+#link input { margin: 1rem var(--pad) var(--pad); width: calc(100% - 2 * var(--pad)); background: #19263a; padding: .7rem; border-radius: .15rem; border: 1px solid var(--line) }
+#status:not(:empty) { position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%); background: var(--ivory); color: #0c1628; padding: .78rem 1.2rem; border-radius: .5rem; white-space: nowrap }
+@media (max-aspect-ratio: 1/1), (max-width: 720px) and (min-height: 535px) {
+  .page { --height: min(46svh, 107vw); padding: max(1.05rem, env(safe-area-inset-top)) 5vw max(.7rem, env(safe-area-inset-bottom)); grid-template-rows: auto var(--height) 1fr auto }
+  .night { width: calc(var(--height) * 1.98); top: 3.9rem; top: max(3.9rem, calc(env(safe-area-inset-top) + 2.85rem)); left: 50%; transform: translate(-73.4%, -6%) }
+  .page::before { display: none }
+  header { grid-row: 1 }
+  main { grid-row: 3; width: 100%; padding: 0 0 1.45rem; align-self: start }
+  h1 { width: 100%; max-width: min(85vw, 44svh, 34rem); margin: -.25rem auto 1.15rem }
+  main p { font-size: clamp(1.13rem, 4.6vw, 1.65rem); line-height: 1.25 }
+  main p + p { margin-top: .38em }
+  .actions { margin-top: clamp(1rem, 2.8svh, 1.6rem) }
+  #open-film { min-height: 3.1rem; padding: .75rem 1.4rem }
+  footer { grid-row: 4; flex-direction: column; gap: .25rem; text-align: center }
+  .music { font-size: 1.08rem }
+  .extras { gap: .75rem; font-size: .97rem }
+}
+@media (max-width: 720px) {
+  .signature { font-size: 1.55rem }
+  .outline { padding: .46rem .85rem; font-size: .96rem }
+  .works { grid-template-columns: repeat(2, 1fr); gap: 1.5rem .85rem }
+  .works span { font-size: .86rem }
+  .works cite { font-size: 1.09rem }
+  .credits { flex-direction: column; gap: .22rem; padding: .7rem; font-size: .91rem }
+  #film-title { font-size: 1.12rem }
+}
+@media (max-height: 750px) and (orientation: portrait) {
+  .page { --height: 40svh }
+  h1 { margin-bottom: .8rem }
+  main { padding-bottom: .8rem }
+  main p { font-size: clamp(1rem, 4.62vw, 1.18rem) }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .page { padding-block: .4rem }
+  main { padding: .15rem 0 }
+  main p { font-size: clamp(.96rem, 2.35vw, 1.25rem) }
+  main p + p { margin-top: .2rem }
+  h1 { margin-bottom: .68rem; max-width: min(43vw, 72svh) }
+  .actions { margin-top: 1rem; gap: .8rem }
+  #open-film { min-height: 44px; font-size: 1rem; padding: .55rem 1rem }
+  .credits { display: none }
+  .music { font-size: 1rem }
+  #film { width: min(99vw, calc((100svh - 3.8rem) * 1.7778)); max-height: 100svh }
+  #film .bar { padding-block: 0 }
+}
+@media (max-width: 380px) {
+  .signature { font-size: 1.4rem }
+  .music { font-size: .99rem }
+  .music span { margin-inline: .14rem }
+}
